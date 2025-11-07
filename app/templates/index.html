@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Calendar API</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Google Calendar API</h1>
+
+    {% if 'credentials' not in session %}
+        <a href="{{ url_for('routes.authorize') }}">Authorize with Google</a>
+    {% else %}
+        <a href="{{ url_for('routes.clear') }}">Clear Credentials</a>
+        <h2>Your Events:</h2>
+        <ul>
+            {% for event in events %}
+                <li>{{ event.summary }} ({{ event.start.dateTime or event.start.date }})</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
